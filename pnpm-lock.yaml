@@ -226,6 +226,28 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@vitest/coverage-v8@5.1.2)(vite@8.4.6(yaml@2.9.1))
 
+  packages/headless:
+    dependencies:
+      intlkit:
+        specifier: workspace:^
+        version: link:../core
+    devDependencies:
+      '@arethetypeswrong/core':
+        specifier: ^0.18.1
+        version: 0.18.5
+      '@vitest/coverage-v8':
+        specifier: ^5.1.2
+        version: 5.1.2(vitest@5.1.2)
+      publint:
+        specifier: ^0.3.25
+        version: 0.3.25
+      tsdown:
+        specifier: ^0.23.12
+        version: 0.23.12(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@6.0.3)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@vitest/coverage-v8@5.1.2)(vite@8.4.6(yaml@2.9.1))
+
 packages:
 
   '@andrewbranch/untar.js@1.0.4':

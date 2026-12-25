@@ -1,7 +1,9 @@
 import {
+  AsYouType,
   ParseError,
   parsePhoneNumberWithError,
   type PhoneNumber as EnginePhoneNumber,
+  validatePhoneNumberLength,
 } from 'libphonenumber-js/core';
 import { metadata, toCountryCode } from './metadata';
 import type { ParsePhoneNumberOptions, PhoneNumberErrorCode } from './types';
@@ -48,6 +50,20 @@ export function runEngine(
     if (!(error instanceof ParseError)) throw error;
     return { ok: false, code: toErrorCode(error.message, text, options, defaultCountry) };
   }
+}
+
+/** Formats partial input. Unlike `runEngine`, it ignores characters it cannot use. */
+export function runIncompleteEngine(input: string, options: ParsePhoneNumberOptions) {
+  const formatter = new AsYouType(toCountryCode(options.defaultCountry), metadata);
+  return { text: formatter.input(input), formatter };
+}
+
+/** Explains why a number that parsed is not possible. */
+export function getLengthProblem(
+  number: EnginePhoneNumber,
+): 'TOO_SHORT' | 'TOO_LONG' | 'INVALID_LENGTH' {
+  const problem = validatePhoneNumberLength(number.number, metadata);
+  return problem === 'TOO_SHORT' || problem === 'TOO_LONG' ? problem : 'INVALID_LENGTH';
 }
 
 function toErrorCode(

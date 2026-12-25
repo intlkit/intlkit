@@ -56,6 +56,15 @@ formatPhoneNumber('hello'); // undefined
 
 `E164` leaves out the extension. The other formats include it.
 
+To format a number while it is being typed, use `formatIncompletePhoneNumber`:
+
+```ts
+import { formatIncompletePhoneNumber } from 'intlkit';
+
+formatIncompletePhoneNumber('20255', { defaultCountry: 'US' });
+// { text: '(202) 55', e164: '+120255', country: 'US', dialCode: undefined }
+```
+
 ## Validate
 
 ```ts
@@ -64,6 +73,16 @@ import { isPossiblePhoneNumber, isValidPhoneNumber } from 'intlkit';
 isPossiblePhoneNumber('+11234567890'); // true, the length is right
 isValidPhoneNumber('+11234567890'); // false, no such area code
 isValidPhoneNumber('98765 43210', { defaultCountry: 'IN' }); // true
+```
+
+`getPhoneNumberProblem` gives the reason, or `undefined` for a valid number. It returns the error codes above, plus `INVALID_LENGTH` and `INVALID_NUMBER`:
+
+```ts
+import { getPhoneNumberProblem } from 'intlkit';
+
+getPhoneNumberProblem('+1202555'); // 'TOO_SHORT'
+getPhoneNumberProblem('+11234567890'); // 'INVALID_NUMBER'
+getPhoneNumberProblem('+12025550123'); // undefined
 ```
 
 - A valid number matches a numbering plan pattern. It can still be unassigned, disconnected or unreachable. Send a code to the number to confirm that it works.

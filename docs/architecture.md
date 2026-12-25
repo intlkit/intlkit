@@ -2,12 +2,12 @@
 
 ## Packages
 
-| Folder              | npm name        | Depends on          | Status      |
-| ------------------- | --------------- | ------------------- | ----------- |
-| `packages/core`     | `intlkit`       | `libphonenumber-js` | Implemented |
-| `packages/headless` | to be decided   | `intlkit`           | Planned     |
-| `packages/vanilla`  | to be decided   | headless            | Planned     |
-| `packages/react`    | `intlkit-react` | headless, React     | Planned     |
+| Folder              | npm name           | Depends on          | Status      |
+| ------------------- | ------------------ | ------------------- | ----------- |
+| `packages/core`     | `intlkit`          | `libphonenumber-js` | Implemented |
+| `packages/headless` | `intlkit-headless` | `intlkit`           | Planned     |
+| `packages/vanilla`  | to be decided      | headless            | Planned     |
+| `packages/react`    | `intlkit-react`    | headless, React     | Planned     |
 
 `intlkit` contains the core only. UI code stays out of it so that a server that validates numbers does not install or load DOM code. The core sources are type-checked without DOM or Node types (`tsconfig.build.json`), so using `window` or `process` there fails CI.
 

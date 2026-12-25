@@ -66,6 +66,28 @@ export type ParsePhoneNumberResult =
   | { readonly ok: true; readonly phoneNumber: PhoneNumber }
   | { readonly ok: false; readonly error: PhoneNumberError };
 
+export type PhoneNumberProblem =
+  | PhoneNumberErrorCode
+  /** The length is between two allowed lengths. */
+  | 'INVALID_LENGTH'
+  /** The length is right, but the digits match no numbering plan pattern. */
+  | 'INVALID_NUMBER';
+
+/** The result of formatting a number that may be incomplete. */
+export interface IncompletePhoneNumber {
+  /** The input with formatting for the digits so far. */
+  readonly text: string;
+  /**
+   * `+`, calling code and the national digits so far. `undefined` when there are no
+   * digits or the calling code is not known.
+   */
+  readonly e164: string | undefined;
+  /** `undefined` until the digits identify one country. */
+  readonly country: CountryCode | undefined;
+  /** The calling code written in the input. `undefined` for national input. */
+  readonly dialCode: string | undefined;
+}
+
 export interface Country {
   /** ISO 3166-1 alpha-2 code, or `AC`, `TA`, `XK` (see `getCountries`). */
   readonly code: CountryCode;

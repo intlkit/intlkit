@@ -1,11 +1,18 @@
-import { type EnginePhoneNumber, runEngine } from './engine';
+import {
+  type EnginePhoneNumber,
+  getLengthProblem,
+  runEngine,
+  runIncompleteEngine,
+} from './engine';
 import type {
   FormatPhoneNumberOptions,
+  IncompletePhoneNumber,
   ParsePhoneNumberOptions,
   ParsePhoneNumberResult,
   PhoneNumber,
   PhoneNumberErrorCode,
   PhoneNumberFormat,
+  PhoneNumberProblem,
 } from './types';
 
 const ERROR_MESSAGES: Record<PhoneNumberErrorCode, string> = {
@@ -89,6 +96,42 @@ export function isValidPhoneNumber(
 ): boolean {
   const result = runEngine(input, options);
   return result.ok && result.number.isValid();
+}
+
+/**
+ * Returns the reason a number is not valid, or `undefined` when it is valid. Use it
+ * to choose a form error message.
+ *
+ * @example
+ * getPhoneNumberProblem('+1202555'); // 'TOO_SHORT'
+ */
+export function getPhoneNumberProblem(
+  input: string,
+  options?: ParsePhoneNumberOptions,
+): PhoneNumberProblem | undefined {
+  const result = runEngine(input, options);
+  if (!result.ok) return result.code;
+  if (result.number.isValid()) return undefined;
+  return result.number.isPossible() ? 'INVALID_NUMBER' : getLengthProblem(result.number);
+}
+
+/**
+ * Formats a number while it is being typed.
+ *
+ * @example
+ * formatIncompletePhoneNumber('20255', { defaultCountry: 'US' }).text; // '(202) 55'
+ */
+export function formatIncompletePhoneNumber(
+  input: string,
+  options: ParsePhoneNumberOptions = {},
+): IncompletePhoneNumber {
+  const { text, formatter } = runIncompleteEngine(input, options);
+  return {
+    text,
+    e164: formatter.getNumberValue(),
+    country: formatter.getCountry(),
+    dialCode: formatter.getCallingCode(),
+  };
 }
 
 function toPhoneNumber(number: EnginePhoneNumber): PhoneNumber {

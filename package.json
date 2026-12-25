@@ -15,7 +15,7 @@
     "format:check": "prettier --check .",
     "test": "pnpm -r test",
     "test:dist": "pnpm -r test:dist",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:dist",
+    "check": "pnpm build && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:dist",
     "changeset": "changeset"
   },
   "devDependencies": {

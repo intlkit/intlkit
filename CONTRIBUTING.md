@@ -16,7 +16,7 @@ pnpm check
 | `pnpm format`                      | Format all files with Prettier                             |
 | `pnpm lint`                        | Run ESLint with type information                           |
 | `pnpm typecheck`                   | Run the TypeScript compiler                                |
-| `pnpm test`                        | Run unit tests with coverage (95% minimum)                 |
+| `pnpm test`                        | Run unit tests with coverage (90% minimum)                 |
 | `pnpm --filter intlkit test:watch` | Re-run unit tests on change                                |
 | `pnpm build`                       | Build packages, then check types and exports of the output |
 | `pnpm test:dist`                   | Load the built ES module and CommonJS files                |

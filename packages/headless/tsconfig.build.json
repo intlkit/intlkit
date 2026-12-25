@@ -1,0 +1,6 @@
+{
+  // Library sources only. Without DOM or Node types here, any use of a
+  // browser or Node global in src fails the type check.
+  "extends": "./tsconfig.json",
+  "include": ["src"]
+}

@@ -1,5 +1,7 @@
 export {
+  formatIncompletePhoneNumber,
   formatPhoneNumber,
+  getPhoneNumberProblem,
   isPossiblePhoneNumber,
   isValidPhoneNumber,
   parsePhoneNumber,
@@ -17,10 +19,12 @@ export type {
   Country,
   CountryLocaleOptions,
   FormatPhoneNumberOptions,
+  IncompletePhoneNumber,
   ParsePhoneNumberOptions,
   ParsePhoneNumberResult,
   PhoneNumber,
   PhoneNumberError,
   PhoneNumberErrorCode,
   PhoneNumberFormat,
+  PhoneNumberProblem,
 } from './types';
